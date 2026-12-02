@@ -17,5 +17,5 @@ export function toErrorMessage(response: ApiCallErrorResponse<Error>): string {
     }
   }
 
-  return 'Неизвестная ошибка'
+  return 'Unknown error'
 }

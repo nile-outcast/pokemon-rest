@@ -29,7 +29,7 @@ export function LoadStatus({
     return (
       <div className="load-status__error">
         <p>{errorMessage}</p>
-        {retry && <Button onClick={retry}>Повторить</Button>}
+        {retry && <Button onClick={retry}>Retry</Button>}
       </div>
     )
   }

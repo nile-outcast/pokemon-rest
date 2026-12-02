@@ -26,12 +26,6 @@
   }
 }
 
-.generation-pokemon-list__sentinel {
-  flex-shrink: 0;
-  height: 1px;
-  width: 1px;
-}
-
 .generation-pokemon-list__centered {
   display: flex;
   flex-direction: column;
@@ -58,4 +52,10 @@
   border-radius: 6px;
   background: var(--accent-bg);
   color: var(--text-second);
+}
+
+.generation-pokemon-list__sentinel {
+  flex-shrink: 0;
+  height: 1px;
+  width: 1px;
 }

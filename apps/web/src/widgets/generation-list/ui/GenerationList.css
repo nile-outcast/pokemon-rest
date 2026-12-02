@@ -33,12 +33,6 @@
   width: 100%;
 }
 
-.generation-list__sentinel {
-  flex-shrink: 0;
-  height: 1px;
-  width: 100%;
-}
-
 .generation-list__more-error {
   display: flex;
   flex-direction: column;
@@ -49,4 +43,10 @@
   border-radius: 6px;
   background: var(--accent-bg);
   color: var(--text-second);
+}
+
+.generation-list__sentinel {
+  flex-shrink: 0;
+  height: 1px;
+  width: 100%;
 }

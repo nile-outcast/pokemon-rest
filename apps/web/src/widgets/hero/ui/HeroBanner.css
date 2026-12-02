@@ -1,0 +1,110 @@
+/*
+ * Проценты сняты с макета относительно бокса баннера:
+ *   desktop 83:3099 — бокс 793 × 727,
+ *   tablet  82:5628 — бокс 706 × 539,
+ *   mobile  82:6446 — бокс 375 × 287 (те же проценты, что tablet).
+ * Поэтому вариантов два: ≥1024px и стек ниже.
+ *
+ * Высоты картинок не задаём — у всех ассетов нативные пропорции совпадают
+ * с боксом из макета, поэтому width + aspect-ratio из SVG дают точную высоту.
+ */
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 793 / 727;
+}
+
+.hero-banner__clouds,
+.hero-banner__pokeball-1,
+.hero-banner__pokeball-2,
+.hero-banner__pikachu,
+.hero-banner__shadow {
+  position: absolute;
+  display: block;
+}
+
+.hero-banner__pikachu-img {
+  display: block;
+  width: 100%;
+  transform: rotate(-10deg);
+}
+
+.hero-banner__clouds {
+  left: 4.03%;
+  top: 8.41%;
+  width: 86.36%;
+  /* drop-shadow из макета вместо SVG-фильтра */
+  filter: drop-shadow(4px 4px 2px rgb(33 33 33 / 10%));
+}
+
+.hero-banner__pokeball-1 {
+  left: 9.51%;
+  top: 12.49%;
+  width: 21.16%;
+}
+
+.hero-banner__pokeball-2 {
+  left: 72.09%;
+  top: 5.56%;
+  width: 39.78%;
+  filter: drop-shadow(4px 4px 8px rgb(1 28 64 / 20%));
+}
+
+.hero-banner__pikachu {
+  left: 40.81%;
+  top: 54.2%;
+  width: 70.46%;
+  transform: translate(-50%, -50%);
+}
+
+/* тень под Пикачу — radial-градиент вместо элипса из макета */
+.hero-banner__shadow {
+  left: 63%;
+  top: 103%;
+  width: 22.07%;
+  height: 2.59%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(33 33 33 / 32%) 0%,
+    rgb(33 33 33 / 0%) 100%
+  );
+}
+
+@media (max-width: 1024px) {
+  .hero-banner {
+    max-width: 706px;
+    aspect-ratio: 706 / 539;
+  }
+
+  .hero-banner__clouds {
+    left: 3%;
+    top: 3%;
+    width: 70%;
+  }
+
+  .hero-banner__pokeball-1 {
+    left: 9%;
+    top: 7%;
+    width: 18%;
+  }
+
+  .hero-banner__pokeball-2 {
+    left: unset;
+    right: 16px;
+    top: 16px;
+    width: 35%;
+  }
+
+  .hero-banner__pikachu {
+    left: 35%;
+    top: 30%;
+    width: 60%;
+  }
+
+  .hero-banner__shadow {
+    width: 20%;
+    height: 3%;
+  }
+}

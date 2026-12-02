@@ -52,9 +52,9 @@ export function GenerationList() {
           isLoading={isLoading}
           isError={isError}
           isEmpty={isEmptyList}
-          loadMessage="Загрузка поколений..."
-          errorMessage={`Не удалось загрузить поколения${loadErrorMessage && `: ${loadErrorMessage}`}`}
-          emptyMessage="Поколения не найдены"
+          loadMessage="Loading generations..."
+          errorMessage={`Failed to load generations${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          emptyMessage="No generations found"
           retry={fetchGenerationList}
         />
       </div>
@@ -69,15 +69,15 @@ export function GenerationList() {
         </li>
       ))}
 
-      {isLoadingMore && <li className="generation-list__status">Загрузка…</li>}
+      {isLoadingMore && <li className="generation-list__status">Loading...</li>}
 
       {isErrorMore ? (
         <li className="generation-list__more-error">
           <p className="generation-list__status">
-            Не удалось догрузить поколения
+            Failed to load more generations
             {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
           </p>
-          <Button onClick={fetchNextPage}>Дозагрузить</Button>
+          <Button onClick={fetchNextPage}>Load more</Button>
         </li>
       ) : (
         <li ref={setSentinelRef} className="generation-list__sentinel" />
