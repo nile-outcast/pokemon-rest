@@ -17,10 +17,7 @@ export function PokemonDetailModal({ handle }: PokemonDetailModalProps) {
         <Dialog.Portal>
           <Dialog.Backdrop className="pokemon-detail__backdrop" />
           <Dialog.Popup className="pokemon-detail__popup">
-            <Dialog.Close
-              className="pokemon-detail__close"
-              aria-label="Закрыть"
-            >
+            <Dialog.Close className="pokemon-detail__close" aria-label="Close">
               ×
             </Dialog.Close>
             {isDefined(payload) && <PokemonDetail pokemonItem={payload} />}

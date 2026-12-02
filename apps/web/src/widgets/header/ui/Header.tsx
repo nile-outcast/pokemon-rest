@@ -26,7 +26,7 @@ export function Header() {
         <HeaderNavList className="header__nav" />
 
         <Drawer.Root swipeDirection="up" actionsRef={drawerActionsRef}>
-          <Drawer.Trigger className="header__burger" aria-label="Открыть меню">
+          <Drawer.Trigger className="header__burger" aria-label="Open menu">
             <span />
             <span />
             <span />

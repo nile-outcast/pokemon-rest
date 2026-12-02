@@ -69,13 +69,13 @@ export function PokemonDetail({ pokemonItem }: PokemonDetailProps) {
         <PokemonDetailTypes types={pokemonItem.types} />
 
         {isLoading && (
-          <p className="pokemon-detail__status">Загрузка деталей…</p>
+          <p className="pokemon-detail__status">Loading details...</p>
         )}
 
         {loadingStage.isError && (
           <div className="pokemon-detail__error">
             <p className="pokemon-detail__error-message">
-              Не удалось загрузить детали покемона
+              Failed to load pokemon details
               {loadingStage.errorMessage && `: ${loadingStage.errorMessage}`}
             </p>
 
@@ -84,7 +84,7 @@ export function PokemonDetail({ pokemonItem }: PokemonDetailProps) {
               onClick={retryPokemonDetail}
               type="button"
             >
-              Повторить
+              Retry
             </button>
           </div>
         )}

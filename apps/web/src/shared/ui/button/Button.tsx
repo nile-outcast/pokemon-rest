@@ -6,7 +6,7 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
 }
 
-const mapVariantToClassName = {
+const mapVariantToClassName: Record<ButtonVariant, string> = {
   primary: 'button__primary',
 }
 
@@ -19,7 +19,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`${mapVariantToClassName[variant]} ${className}`}
+      className={`${mapVariantToClassName[variant]}${className ? ` ${className}` : ''}`}
       type={type}
       {...props}
     >

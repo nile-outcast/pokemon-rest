@@ -41,7 +41,7 @@ export function PokemonSearch() {
     <input
       type="search"
       className="pokemon-search__input"
-      placeholder="Поиск покемонов…"
+      placeholder="Search pokemon..."
       value={search}
       onChange={handleChange}
       onKeyDown={handleKeyDown}

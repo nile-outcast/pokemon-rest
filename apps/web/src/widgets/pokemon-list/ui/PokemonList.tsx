@@ -52,9 +52,9 @@ export function PokemonList() {
           isLoading={isLoading}
           isError={isError}
           isEmpty={isEmptyList}
-          loadMessage="Загрузка покемонов..."
-          errorMessage={`Не удалось загрузить покемонов${loadErrorMessage && `: ${loadErrorMessage}`}`}
-          emptyMessage="Покемоны не найдены"
+          loadMessage="Loading pokemon..."
+          errorMessage={`Failed to load pokemon${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          emptyMessage="No pokemon found"
           retry={fetchPokemonList}
         />
       </div>
@@ -79,17 +79,17 @@ export function PokemonList() {
 
           {isLoadingMore && (
             <li className="pokemon-list__status pokemon-list__status--inline">
-              Загрузка…
+              Loading...
             </li>
           )}
 
           {isErrorMore ? (
             <li className="pokemon-list__more-error">
               <p className="pokemon-list__status">
-                Не удалось догрузить покемонов
+                Failed to load more pokemon
                 {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
               </p>
-              <Button onClick={fetchNextPage}>Дозагрузить</Button>
+              <Button onClick={fetchNextPage}>Load more</Button>
             </li>
           ) : (
             <li ref={setSentinelRef} className="pokemon-list__sentinel" />

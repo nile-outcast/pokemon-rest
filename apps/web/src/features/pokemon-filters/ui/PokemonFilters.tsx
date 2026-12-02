@@ -82,9 +82,9 @@ export function PokemonFilters() {
           isLoading={isLoading}
           isError={isError}
           isEmpty={isEmptyCatalog}
-          loadMessage="Загрузка фильтров..."
-          errorMessage={`Не удалось загрузить фильтры${loadErrorMessage && `: ${loadErrorMessage}`}`}
-          emptyMessage="Фильтра не найдены"
+          loadMessage="Loading filters..."
+          errorMessage={`Failed to load filters${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          emptyMessage="No filters found"
           retry={fetchFiltersCatalog}
         />
       </div>

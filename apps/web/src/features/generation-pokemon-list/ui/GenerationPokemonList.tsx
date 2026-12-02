@@ -108,9 +108,9 @@ export function GenerationPokemonList({ store }: GenerationPokemonListProps) {
           isLoading={isLoading}
           isError={isError}
           isEmpty={isEmptyList}
-          loadMessage="Загрузка покемонов..."
-          errorMessage={`Не удалось загрузить покемонов${loadErrorMessage && `: ${loadErrorMessage}`}`}
-          emptyMessage="Покемоны не найдены"
+          loadMessage="Loading pokemon..."
+          errorMessage={`Failed to load pokemon${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          emptyMessage="No pokemon found"
           retry={fetchGenerationPokemonList}
         />
       </div>
@@ -150,16 +150,16 @@ export function GenerationPokemonList({ store }: GenerationPokemonListProps) {
         ))}
 
         {isLoadingMore && (
-          <li className="generation-pokemon-list__status">Загрузка…</li>
+          <li className="generation-pokemon-list__status">Loading...</li>
         )}
 
         {isErrorMore ? (
           <li className="generation-pokemon-list__more-error">
             <p className="generation-pokemon-list__status">
-              Не удалось догрузить покемонов
+              Failed to load more pokemon
               {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
             </p>
-            <Button onClick={fetchNextPage}>Дозагрузить</Button>
+            <Button onClick={fetchNextPage}>Load more</Button>
           </li>
         ) : (
           <li

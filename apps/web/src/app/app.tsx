@@ -18,7 +18,7 @@ const PageLoader = () => (
       justifyContent: 'center',
     }}
   >
-    Загрузка страницы …
+    Loading page …
   </div>
 )
 

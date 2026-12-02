@@ -21,14 +21,14 @@ export function PokemonDetailAbilities({
           {abilities.map((a, i) => (
             <span key={a.name}>
               {a.name}
-              {a.isHidden && ' (скрытая)'}
+              {a.isHidden && ' (hidden)'}
               {i < abilities.length - 1 && ' - '}
             </span>
           ))}
         </span>
       ) : (
         <span className="pokemon-detail__abilities-empty">
-          Способности не указаны
+          Abilities not specified
         </span>
       )}
     </div>

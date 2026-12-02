@@ -19,7 +19,7 @@ type GenerationPokemonListArrowProps = {
 export const GenerationPokemonListArrow = memo(
   ({ direction, disabled, onClick }: GenerationPokemonListArrowProps) => {
     const isPrev = direction === 'prev'
-    const label = isPrev ? 'Предыдущий покемон' : 'Следующий покемон'
+    const label = isPrev ? 'Previous pokemon' : 'Next pokemon'
 
     return (
       <button

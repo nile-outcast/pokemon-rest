@@ -117,14 +117,14 @@ export function FilterRange({
           className="filter-range__caption filter-range__caption--min"
           htmlFor={minInputId}
         >
-          От
+          From
         </label>
 
         <label
           className="filter-range__caption filter-range__caption--max"
           htmlFor={maxInputId}
         >
-          До
+          To
         </label>
 
         <input
@@ -161,7 +161,7 @@ export function FilterRange({
         className="filter-range__apply"
         onClick={handleApply}
       >
-        Применить
+        Apply
       </button>
     </div>
   )
