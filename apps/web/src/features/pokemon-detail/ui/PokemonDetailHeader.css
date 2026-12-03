@@ -6,7 +6,7 @@
 
 .pokemon-detail__name {
   margin: 0;
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 600;
   line-height: 1;
   text-transform: capitalize;
@@ -21,7 +21,7 @@
 }
 
 .pokemon-detail__generation {
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-light);
   text-shadow: var(--text-shadow);
@@ -35,17 +35,17 @@
   height: 41px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #f2cb07;
+  background: var(--primary);
   font-size: 16px;
   color: var(--text-prime);
 }
 
-@media (max-width: 639px) {
+@media (min-width: 768px) {
   .pokemon-detail__name {
-    font-size: 28px;
+    font-size: 36px;
   }
 
   .pokemon-detail__generation {
-    font-size: 14px;
+    font-size: 18px;
   }
 }

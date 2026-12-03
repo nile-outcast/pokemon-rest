@@ -57,9 +57,3 @@
     text-align: center;
   }
 }
-
-@media (max-width: 639px) {
-  .hero__text {
-    max-width: 313px;
-  }
-}

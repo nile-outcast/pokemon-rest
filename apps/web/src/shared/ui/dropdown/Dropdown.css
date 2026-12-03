@@ -31,11 +31,6 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--accent-bg);
   }
-
-  @media (max-width: 1024px) {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
 }
 
 .dropdown__label {

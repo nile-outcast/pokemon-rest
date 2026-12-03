@@ -5,7 +5,7 @@
   position: relative;
   padding-inline: 16px;
   width: 100%;
-  background: var(--yellow);
+  background: var(--third);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -19,7 +19,7 @@
   margin: 0 auto;
   width: 100%;
   max-width: 1125px;
-  background: var(--yellow);
+  background: var(--third);
 }
 
 .header__logo {
@@ -107,7 +107,7 @@
 .header__drawer {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   width: 100%;
-  background: var(--yellow);
+  background: var(--third);
   border-radius: 0 0 16px 16px;
   outline: none;
   opacity: 1;
