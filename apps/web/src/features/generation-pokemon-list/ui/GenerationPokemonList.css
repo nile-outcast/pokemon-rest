@@ -19,7 +19,7 @@
   margin-inline: -12px;
   width: calc(100% + 24px);
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     gap: 16px;
     margin-inline: 0;
     width: 100%;

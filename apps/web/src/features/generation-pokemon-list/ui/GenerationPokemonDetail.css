@@ -5,7 +5,7 @@
   gap: 24px;
   padding-block: 24px;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     flex-direction: row;
     justify-content: space-between;
     gap: 16px;
@@ -16,7 +16,7 @@
   height: 280px;
   object-fit: contain;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     height: 360px;
   }
 }
@@ -27,7 +27,7 @@
   gap: 24px;
   min-width: 0;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     max-width: 420px;
   }
 }
@@ -40,7 +40,7 @@
   margin: 0;
   text-transform: capitalize;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     font-size: 36px;
   }
 }
@@ -57,7 +57,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 12px;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     gap: 24px 32px;
   }
 }

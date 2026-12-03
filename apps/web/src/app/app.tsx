@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
 
 import { routes } from '@/shared/config/routes'
 import { Header } from '@/widgets/header'
@@ -8,6 +8,7 @@ import { Header } from '@/widgets/header'
 const HomePage = lazy(() => import('@/pages/home-page'))
 const PokedexPage = lazy(() => import('@/pages/pokedex-page'))
 const GenerationsPage = lazy(() => import('@/pages/generations-page'))
+const NotFoundPage = lazy(() => import('@/pages/not-found-page'))
 
 const PageLoader = () => (
   <div
@@ -22,19 +23,37 @@ const PageLoader = () => (
   </div>
 )
 
-export function App() {
+function MainLayout() {
   return (
-    <BrowserRouter>
+    <>
       <Header />
       <main>
         <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path={routes.home} element={<HomePage />} />
-            <Route path={routes.pokedex} element={<PokedexPage />} />
-            <Route path={routes.generations} element={<GenerationsPage />} />
-          </Routes>
+          <Outlet />
         </Suspense>
       </main>
+    </>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path={routes.home} element={<HomePage />} />
+          <Route path={routes.pokedex} element={<PokedexPage />} />
+          <Route path={routes.generations} element={<GenerationsPage />} />
+        </Route>
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <NotFoundPage />
+            </Suspense>
+          }
+        />
+      </Routes>
     </BrowserRouter>
   )
 }

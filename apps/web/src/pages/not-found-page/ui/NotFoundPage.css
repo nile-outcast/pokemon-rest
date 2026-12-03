@@ -1,0 +1,148 @@
+/* ─── 404 Page ────────────────────────────────────────────── */
+
+/*
+ * Размеры берутся из макета 1440×1024 как доли вьюпорта и ограничиваются
+ * макетными пиксельными значениями через min(), поэтому связка
+ * «число + троица» сохраняет пропорции при любом размере окна.
+ */
+
+.not-found-page {
+  --code-size: min(700px, 48.6vw, 68.4vh);
+  --rocket-size: min(690px, 47.9vw, 67.4vh);
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  background: var(--danger);
+}
+
+/*
+ * margin: auto вместо justify-content: center: при переполнении авто-отступы
+ * схлопываются в ноль, контент уходит в начало и прокручивается — верхний
+ * край не обрезается, а внутренние отступы продолжают работать.
+ */
+.not-found-page__inner {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px clamp(16px, 5.7vw, 82px);
+  width: 100%;
+}
+
+/* Число и картинка лежат в одной ячейке сетки — так они центрируются друг
+   относительно друга, как в макете */
+.not-found-page__hero {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.not-found-page__hero > * {
+  grid-area: 1 / 1;
+}
+
+.not-found-page__code {
+  font-family: var(--heading);
+  font-size: var(--code-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.0057em;
+  color: rgba(0, 0, 0, 0.5);
+  text-shadow: 4px 4px 24px rgba(1, 17, 38, 0.2);
+}
+
+.not-found-page__rocket {
+  display: block;
+  width: var(--rocket-size);
+  height: auto;
+  transform: translateY(-2%);
+}
+
+.not-found-page__text {
+  max-width: min(800px, 100%);
+  font-family: var(--heading);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #000;
+}
+
+.not-found-page__text-accent {
+  color: #f2f2f2;
+}
+
+.not-found-page__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 231px;
+  min-height: 66px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  box-shadow: var(--button-shadow);
+  color: var(--text-prime);
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-prime);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Планшет (768×1024) ──────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .not-found-page {
+    --code-size: min(402px, 52.3vw, 39.3vh);
+    --rocket-size: min(492px, 64.1vw, 48vh);
+  }
+
+  .not-found-page__inner {
+    gap: 28px;
+    padding: 28px clamp(16px, 5.7vw, 82px);
+  }
+
+  .not-found-page__text {
+    max-width: min(408px, 100%);
+    font-size: 45px;
+  }
+}
+
+/* ─── Мобилка (375×812) ───────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .not-found-page {
+    /*
+     * 1.9 — верхняя оценка ширины «404» в долях font-size (3 цифры ≈ 1.7–1.8em).
+     * Вычитаем 32px, чтобы у числа оставался зазор до краёв: центрирование
+     * само по себе отступ не создаёт — его задаёт только ширина текста.
+     */
+    --code-size: min(200px, 24.6vh, calc((100vw - 32px) / 1.9));
+    --rocket-size: min(262px, 69.9vw, 32.3vh);
+  }
+
+  .not-found-page__inner {
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .not-found-page__text {
+    max-width: min(219px, 100%);
+    font-size: 25px;
+  }
+
+  .not-found-page__button {
+    min-width: 140px;
+    min-height: 40px;
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+}

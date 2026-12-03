@@ -8,7 +8,7 @@
   border-radius: 16px;
   color: var(--text-light);
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     flex-direction: row;
     height: unset;
     max-height: 100dvh;
@@ -20,7 +20,7 @@
   height: 320px;
   object-fit: contain;
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     width: 360px;
     height: auto;
   }
@@ -32,11 +32,11 @@
   flex-grow: 1;
   gap: 16px;
   min-width: 0;
-  padding: 24px;
+  padding: 16px;
   background: rgba(0, 0, 0, 0.12);
 
-  @media (max-width: 639px) {
-    padding: 16px;
+  @media (min-width: 768px) {
+    padding: 24px;
   }
 }
 

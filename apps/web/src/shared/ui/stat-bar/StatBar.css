@@ -27,5 +27,5 @@
 .stat-bar__fill {
   height: 100%;
   border-radius: 6px;
-  background: var(--yellow);
+  background: var(--third);
 }

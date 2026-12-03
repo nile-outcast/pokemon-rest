@@ -33,17 +33,7 @@
   color: var(--text-second);
 }
 
-@media (max-width: 639px) {
-  .pokemon-detail__stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .pokemon-detail__stat {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 8px 12px;
-  }
-
+@media (min-width: 768px) {
   .pokemon-detail__stat-value {
     width: 40px;
     height: 40px;

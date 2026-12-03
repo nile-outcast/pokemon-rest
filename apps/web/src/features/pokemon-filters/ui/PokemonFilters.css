@@ -1,13 +1,13 @@
 .pokemon-filters {
   display: flex;
   justify-content: center;
-  gap: 32px;
+  gap: 16px;
   width: 100%;
   max-width: 500px;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 1024px) {
   .pokemon-filters {
-    gap: 16px;
+    gap: 32px;
   }
 }
