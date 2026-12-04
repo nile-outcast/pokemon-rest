@@ -60,7 +60,7 @@ type UseIntersectionObserverResult<T extends Element> = {
  * return <li ref={setSentinelRef} className="pokemon-list__sentinel" />
  * ```
  */
-export const useIntersectionObserver = <T extends Element>({
+export const useIntersectionObserver = <T extends HTMLElement = HTMLElement>({
   fetchMoreFn,
   root,
   rootMargin = '0px 0px 200px',

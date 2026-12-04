@@ -1,4 +1,6 @@
-import { Button } from '@/shared/ui/button/Button'
+import { isDefined } from 'typescript-extended-types'
+
+import { Button } from '@/shared/ui/button'
 
 import './LoadStatus.css'
 
@@ -29,7 +31,7 @@ export function LoadStatus({
     return (
       <div className="load-status__error">
         <p>{errorMessage}</p>
-        {retry && <Button onClick={retry}>Retry</Button>}
+        {isDefined(retry) && <Button onClick={retry}>Retry</Button>}
       </div>
     )
   }

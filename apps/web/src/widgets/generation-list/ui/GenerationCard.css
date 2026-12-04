@@ -10,7 +10,6 @@
   font-size: 32px;
   color: var(--text-prime);
   padding-bottom: 18px;
-  margin: 0;
   border-bottom: 1px solid var(--text-prime);
 
   @media (min-width: 768px) {

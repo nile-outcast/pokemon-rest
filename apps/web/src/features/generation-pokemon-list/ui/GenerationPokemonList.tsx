@@ -7,10 +7,11 @@ import {
   GenerationPokemonCard,
   type GenerationPokemonStoreApi,
 } from '@/entities/generation'
+import { appendTextPart } from '@/shared/helpers/append-text-part'
 import { useIntersectionObserver } from '@/shared/hooks/use-intersection-observer'
 import { useScrollIntoView } from '@/shared/hooks/use-scroll-into-view'
-import { Button } from '@/shared/ui/button/Button'
-import { LoadStatus } from '@/shared/ui/load-status/LoadStatus'
+import { LoadMoreStatus } from '@/shared/ui/load-more-status'
+import { LoadStatus } from '@/shared/ui/load-status'
 
 import { GenerationPokemonListArrow } from './GenerationPokemonListArrow'
 
@@ -80,7 +81,7 @@ export function GenerationPokemonList({ store }: GenerationPokemonListProps) {
    */
   const [scrollRoot, setScrollRoot] = useState<Nullable<HTMLUListElement>>(null)
 
-  const { setSentinelRef } = useIntersectionObserver<HTMLLIElement>({
+  const { setSentinelRef } = useIntersectionObserver({
     fetchMoreFn: fetchNextPage,
     root: scrollRoot,
     rootMargin: ROOT_MARGIN,
@@ -109,7 +110,10 @@ export function GenerationPokemonList({ store }: GenerationPokemonListProps) {
           isError={isError}
           isEmpty={isEmptyList}
           loadMessage="Loading pokemon..."
-          errorMessage={`Failed to load pokemon${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          errorMessage={appendTextPart(
+            'Failed to load pokemon',
+            loadErrorMessage,
+          )}
           emptyMessage="No pokemon found"
           retry={fetchGenerationPokemonList}
         />
@@ -149,19 +153,18 @@ export function GenerationPokemonList({ store }: GenerationPokemonListProps) {
           </li>
         ))}
 
-        {isLoadingMore && (
-          <li className="generation-pokemon-list__status">Loading...</li>
-        )}
+        <LoadMoreStatus
+          tag="li"
+          isLoading={isLoadingMore}
+          isError={isErrorMore}
+          errorMessage={appendTextPart(
+            'Failed to load more pokemon',
+            loadMoreErrorMessage,
+          )}
+          retry={fetchNextPage}
+        />
 
-        {isErrorMore ? (
-          <li className="generation-pokemon-list__more-error">
-            <p className="generation-pokemon-list__status">
-              Failed to load more pokemon
-              {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
-            </p>
-            <Button onClick={fetchNextPage}>Load more</Button>
-          </li>
-        ) : (
+        {!isErrorMore && (
           <li
             ref={setSentinelRef}
             className="generation-pokemon-list__sentinel"

@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import { useShallow } from 'zustand/shallow'
 
 import { useGenerationStore } from '@/entities/generation'
+import { appendTextPart } from '@/shared/helpers/append-text-part'
 import { useIntersectionObserver } from '@/shared/hooks/use-intersection-observer'
-import { Button } from '@/shared/ui/button/Button'
-import { LoadStatus } from '@/shared/ui/load-status/LoadStatus'
+import { LoadMoreStatus } from '@/shared/ui/load-more-status'
+import { LoadStatus } from '@/shared/ui/load-status'
 
 import { GenerationCard } from './GenerationCard'
 
@@ -38,7 +39,7 @@ export function GenerationList() {
     void fetchGenerationList()
   }, [fetchGenerationList])
 
-  const { setSentinelRef } = useIntersectionObserver<HTMLLIElement>({
+  const { setSentinelRef } = useIntersectionObserver({
     fetchMoreFn: fetchNextPage,
     isLoading: isLoading || isLoadingMore,
   })
@@ -53,7 +54,10 @@ export function GenerationList() {
           isError={isError}
           isEmpty={isEmptyList}
           loadMessage="Loading generations..."
-          errorMessage={`Failed to load generations${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          errorMessage={appendTextPart(
+            'Failed to load generations',
+            loadErrorMessage,
+          )}
           emptyMessage="No generations found"
           retry={fetchGenerationList}
         />
@@ -69,17 +73,18 @@ export function GenerationList() {
         </li>
       ))}
 
-      {isLoadingMore && <li className="generation-list__status">Loading...</li>}
+      <LoadMoreStatus
+        tag="li"
+        isLoading={isLoadingMore}
+        isError={isErrorMore}
+        errorMessage={appendTextPart(
+          'Failed to load more generations',
+          loadMoreErrorMessage,
+        )}
+        retry={fetchNextPage}
+      />
 
-      {isErrorMore ? (
-        <li className="generation-list__more-error">
-          <p className="generation-list__status">
-            Failed to load more generations
-            {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
-          </p>
-          <Button onClick={fetchNextPage}>Load more</Button>
-        </li>
-      ) : (
+      {!isErrorMore && (
         <li ref={setSentinelRef} className="generation-list__sentinel" />
       )}
     </ul>

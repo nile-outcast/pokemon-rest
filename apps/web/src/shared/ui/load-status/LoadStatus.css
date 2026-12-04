@@ -1,7 +1,6 @@
 .load-status__status {
   font-family: var(--mono);
   color: var(--text-prime);
-  margin: 0;
 }
 
 .load-status__error {

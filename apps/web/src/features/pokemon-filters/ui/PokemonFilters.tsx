@@ -3,10 +3,11 @@ import { isNullish } from 'typescript-extended-types'
 import { useShallow } from 'zustand/shallow'
 
 import { usePokemonStore } from '@/entities/pokemon'
-import { Dropdown } from '@/shared/ui/dropdown/Dropdown'
-import { FilterMultiSelect } from '@/shared/ui/filter-multi-select/FilterMultiSelect'
-import { FilterRange } from '@/shared/ui/filter-range/FilterRange'
-import { LoadStatus } from '@/shared/ui/load-status/LoadStatus'
+import { appendTextPart } from '@/shared/helpers/append-text-part'
+import { Dropdown } from '@/shared/ui/dropdown'
+import { FilterMultiSelect } from '@/shared/ui/filter-multi-select'
+import { FilterRange } from '@/shared/ui/filter-range'
+import { LoadStatus } from '@/shared/ui/load-status'
 
 import { FILTER_ARIA_LABEL, FILTER_LABEL } from '../config/filter-presets'
 
@@ -83,7 +84,10 @@ export function PokemonFilters() {
           isError={isError}
           isEmpty={isEmptyCatalog}
           loadMessage="Loading filters..."
-          errorMessage={`Failed to load filters${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          errorMessage={appendTextPart(
+            'Failed to load filters',
+            loadErrorMessage,
+          )}
           emptyMessage="No filters found"
           retry={fetchFiltersCatalog}
         />

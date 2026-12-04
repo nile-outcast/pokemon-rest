@@ -7,8 +7,9 @@ import {
   usePokemonDetailStore,
   usePokemonStore,
 } from '@/entities/pokemon'
+import { appendTextPart } from '@/shared/helpers/append-text-part'
 import { resolveImageUrl } from '@/shared/helpers/resolve-image-url'
-import { StatBar } from '@/shared/ui/stat-bar/StatBar'
+import { StatBar } from '@/shared/ui/stat-bar'
 
 import { PokemonDetailAbilities } from './PokemonDetailAbilities'
 import { PokemonDetailHeader } from './PokemonDetailHeader'
@@ -74,9 +75,11 @@ export function PokemonDetail({ pokemonItem }: PokemonDetailProps) {
 
         {loadingStage.isError && (
           <div className="pokemon-detail__error">
-            <p className="pokemon-detail__error-message">
-              Failed to load pokemon details
-              {loadingStage.errorMessage && `: ${loadingStage.errorMessage}`}
+            <p className="pokemon-detail__status">
+              {appendTextPart(
+                'Failed to load pokemon details',
+                loadingStage.errorMessage,
+              )}
             </p>
 
             <button

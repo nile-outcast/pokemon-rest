@@ -5,9 +5,10 @@ import { useShallow } from 'zustand/shallow'
 
 import { PokemonCard, usePokemonStore } from '@/entities/pokemon'
 import { PokemonDetailModal } from '@/features/pokemon-detail'
+import { appendTextPart } from '@/shared/helpers/append-text-part'
 import { useIntersectionObserver } from '@/shared/hooks/use-intersection-observer'
-import { Button } from '@/shared/ui/button/Button'
-import { LoadStatus } from '@/shared/ui/load-status/LoadStatus'
+import { LoadMoreStatus } from '@/shared/ui/load-more-status'
+import { LoadStatus } from '@/shared/ui/load-status'
 
 import './PokemonList.css'
 
@@ -38,7 +39,7 @@ export function PokemonList() {
     void fetchPokemonList()
   }, [fetchPokemonList])
 
-  const { setSentinelRef } = useIntersectionObserver<HTMLLIElement>({
+  const { setSentinelRef } = useIntersectionObserver({
     fetchMoreFn: fetchNextPage,
     isLoading: isLoading || isLoadingMore,
   })
@@ -53,7 +54,10 @@ export function PokemonList() {
           isError={isError}
           isEmpty={isEmptyList}
           loadMessage="Loading pokemon..."
-          errorMessage={`Failed to load pokemon${loadErrorMessage && `: ${loadErrorMessage}`}`}
+          errorMessage={appendTextPart(
+            'Failed to load pokemon',
+            loadErrorMessage,
+          )}
           emptyMessage="No pokemon found"
           retry={fetchPokemonList}
         />
@@ -76,25 +80,21 @@ export function PokemonList() {
               <PokemonCard pokemon={pokemon} />
             </Dialog.Trigger>
           ))}
-
-          {isLoadingMore && (
-            <li className="pokemon-list__status pokemon-list__status--inline">
-              Loading...
-            </li>
-          )}
-
-          {isErrorMore ? (
-            <li className="pokemon-list__more-error">
-              <p className="pokemon-list__status">
-                Failed to load more pokemon
-                {loadMoreErrorMessage && `: ${loadMoreErrorMessage}`}
-              </p>
-              <Button onClick={fetchNextPage}>Load more</Button>
-            </li>
-          ) : (
-            <li ref={setSentinelRef} className="pokemon-list__sentinel" />
-          )}
         </ul>
+
+        <LoadMoreStatus
+          isLoading={isLoadingMore}
+          isError={isErrorMore}
+          errorMessage={appendTextPart(
+            'Failed to load more pokemon',
+            loadMoreErrorMessage,
+          )}
+          retry={fetchNextPage}
+        />
+
+        {!isErrorMore && (
+          <div ref={setSentinelRef} className="pokemon-list__sentinel" />
+        )}
       </div>
 
       <PokemonDetailModal handle={pokemonDetailsHandle} />

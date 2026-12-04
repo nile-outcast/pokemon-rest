@@ -25,26 +25,6 @@
   align-items: center;
 }
 
-.generation-list__status {
-  font-family: var(--mono);
-  color: var(--text-prime);
-  margin: 0;
-  text-align: center;
-  width: 100%;
-}
-
-.generation-list__more-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--accent-border);
-  border-radius: 6px;
-  background: var(--accent-bg);
-  color: var(--text-second);
-}
-
 .generation-list__sentinel {
   flex-shrink: 0;
   height: 1px;

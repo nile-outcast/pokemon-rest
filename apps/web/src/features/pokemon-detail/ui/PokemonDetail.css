@@ -56,31 +56,22 @@
 }
 
 .pokemon-detail__status {
-  margin: 0;
+  text-align: center;
   opacity: 0.85;
 }
 
 .pokemon-detail__error {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-}
-
-.pokemon-detail__error-message {
-  margin: 0;
-  font-size: 14px;
-  opacity: 0.85;
 }
 
 .pokemon-detail__retry {
   padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.2);
   color: var(--text-light);
-  font-size: 14px;
-  cursor: pointer;
   transition: background 0.15s;
 
   &:hover {

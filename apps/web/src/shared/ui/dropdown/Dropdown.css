@@ -5,13 +5,12 @@
   gap: 8px;
   width: 100%;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.14px;
   color: var(--text-prime);
   background: var(--code-bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
+  border-radius: 8px;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -59,7 +58,7 @@
   padding: 8px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: var(--shadow);
   outline: none;
 

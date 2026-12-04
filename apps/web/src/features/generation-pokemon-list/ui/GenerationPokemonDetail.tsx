@@ -7,7 +7,7 @@ import {
 } from '@/entities/generation'
 import { STAT_LABEL, usePokemonStore } from '@/entities/pokemon'
 import { resolveImageUrl } from '@/shared/helpers/resolve-image-url'
-import { StatBar } from '@/shared/ui/stat-bar/StatBar'
+import { StatBar } from '@/shared/ui/stat-bar'
 
 import './GenerationPokemonDetail.css'
 

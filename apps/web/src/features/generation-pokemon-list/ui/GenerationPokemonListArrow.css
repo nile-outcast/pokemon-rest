@@ -9,7 +9,6 @@
   flex-shrink: 0;
   background: var(--bg);
   border: 1px solid var(--border);
-  cursor: pointer;
   transition: border-color 0.15s;
 
   /* Сброс пользовательских стилей кнопки */

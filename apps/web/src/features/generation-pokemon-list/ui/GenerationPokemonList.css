@@ -34,28 +34,23 @@
   min-height: 180px;
 }
 
-.generation-pokemon-list__status {
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--text-second);
-}
-
-.generation-pokemon-list__more-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  width: 180px;
-  border: 1px solid var(--accent-border);
-  border-radius: 6px;
-  background: var(--accent-bg);
-  color: var(--text-second);
-}
-
 .generation-pokemon-list__sentinel {
   flex-shrink: 0;
   height: 1px;
   width: 1px;
+}
+
+/*
+ * Оверрайды состояния дозагрузки. Классы принадлежат LoadMoreStatus,
+ * поэтому точечные отличия этого списка задаются вложенным селектором:
+ * он специфичнее базового правила и не зависит от порядка импортов CSS.
+ */
+.generation-pokemon-list {
+  .load-more-status__text {
+    font-size: 14px;
+  }
+
+  .load-more-status__error {
+    width: 180px;
+  }
 }
